@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="KartSense AI. Porównaj okrążenia, zobacz straty na torze i prześledź analizę telemetrii.">
+<title>KartSense AI — analiza sesji</title>
+<link rel="stylesheet" href="./styles.css">
+
+<header class="masthead"><div class="brand"><i class="brand-mark" aria-hidden="true"></i>KartSense<span>AI</span></div><div class="demo"><small>Dane demonstracyjne</small><button class="primary" id="demo">Odtwórz demo</button></div></header>
+<main>
+<div class="top"><div><p id="venue" class="eyebrow">Karting · Tor Północny</p><h1 id="title">Raport sesji</h1><p class="muted">10 min treningu · 8 okrążeń · Suchy tor</p></div><label class="picker">Dyscyplina
+<select id="discipline"><option value="kart">Karting</option><option value="auto">Samochód</option><option value="moto">Motocykl</option><option value="cross">Motocross</option></select>
+</label></div>
+<nav aria-label="Widoki prototypu"><button data-view="report" aria-pressed="true">Raport</button><button data-view="coach" aria-pressed="false">Trener AI</button><button data-view="progress" aria-pressed="false">Postępy</button><button data-view="data" aria-pressed="false">Architektura</button></nav>
+<section id="report" class="grid">
+<article class="card map"><div class="row"><h2>Porównanie okrążeń</h2><div class="key"><span id="legend">Okrążenie 7</span><span>Rekord osobisty</span></div></div><canvas id="track" role="img" aria-label="Schemat toru kartingowego. Zakręt 4 leży w górnej prawej części toru. Dwa znaczniki pokazują pozycję porównywanych okrążeń w tym samym czasie."></canvas><div class="player"><button id="play">Odtwórz</button><input id="seek" type="range" min="0" max="47.82" step=".01" value="0" aria-label="Czas od początku okrążenia"><output id="clock">0,00 s</output></div></article>
+<aside class="stack"><article class="card"><div class="row"><h2>Czas okrążenia</h2><small id="record"></small></div><div class="time" id="lap-time">47,82 s</div><span class="delta" id="lap-delta">+0,46 s względem rekordu</span><div class="tabsline" aria-label="Wybór okrążenia"><button data-lap="6" aria-pressed="false">Okr. 6</button><button data-lap="7" aria-pressed="true">Okr. 7</button><button data-lap="8" aria-pressed="false">Okr. 8</button></div><div class="metrics" aria-label="Straty w sektorach"><button class="sector" data-sector="0" aria-pressed="false"><span>Sektor 1</span><b></b></button><button class="sector" data-sector="1" aria-pressed="true"><span>Sektor 2</span><b></b></button><button class="sector" data-sector="2" aria-pressed="false"><span>Sektor 3</span><b></b></button></div><div class="source"><small><span id="timing"></span></small></div></article>
+<article class="card"><h2 id="sector-title">Zakręt 4</h2><p id="sector-note"></p><div class="buttons"><button data-go="coach">Zobacz wskazówkę AI</button></div></article></aside>
+</section>
+<section id="coach" class="grid" hidden>
+<article class="card"><div class="row"><h2>Jedna rzecz do przećwiczenia</h2><span class="badge">Wygenerowane przez AI · demo</span></div><p id="coach-note" class="callout"></p><div class="buttons"><button data-answer="evidence">Skąd ten wniosek?</button><button data-answer="measure">Jak sprawdzić postęp?</button></div><p id="answer" class="answer muted" aria-live="polite"></p></article>
+<article class="card"><h2>Oceń wskazówkę</h2><div class="buttons"><button data-rate="yes" aria-pressed="false">Pomocna</button><button data-rate="no" aria-pressed="false">Niepomocna</button></div><p id="rating" class="answer muted" aria-live="polite"></p></article>
+</section>
+<section id="progress" class="grid" hidden>
+<article class="card"><h2>Najlepszy czas według sesji</h2><p id="trend" class="muted"></p><div class="chart" id="chart" aria-label="Najlepsze czasy z czterech sesji"></div><small>Słupki pokazują różnicę względem wspólnej podstawy czasowej.</small></article>
+<article class="card"><h2>Paszport opon</h2><p class="muted">4 z 10 potwierdzonych sesji</p><div class="stamps" aria-hidden="true"><span class="stamp filled">1</span><span class="stamp filled">2</span><span class="stamp filled">3</span><span class="stamp filled">4</span><span class="stamp">5</span><span class="stamp">6</span><span class="stamp">7</span><span class="stamp">8</span><span class="stamp">9</span><span class="stamp">10</span></div><p>Za 10 opon otrzymasz bezpłatną sesję na torze partnerskim.</p></article>
+</section>
+<section id="data" class="grid" hidden>
+<article class="card"><div class="row"><h2>Od przejazdu do raportu</h2><button id="flow-play">Animuj przepływ</button></div><ol class="flow" id="flow"><li class="step"><b>Telefon i tor</b> · czujniki ruchu, GPS i oficjalny pomiar czasu</li><li class="step"><b>Bufor telefonu i Kafka</b> · dane telefonu trafiają do API po sesji</li><li class="step"><b>Analiza w Pythonie</b> · czyszczenie sygnału, dopasowanie do mapy, podział na okrążenia</li><li class="step"><b>Modele analityczne</b> · wyliczenie różnic i lokalizacja strat</li><li class="step"><b>Trener AI</b> · wskazówka napisana na podstawie wyników analizy</li></ol><p id="flow-status" class="muted" aria-live="polite"></p></article>
+<article class="card"><h2>Dane na torze</h2><p class="callout"><span id="sensor"></span></p><details><summary>Magazyny danych</summary><p class="muted">InfluxDB przechowuje szeregi czasowe. Cloud Storage gromadzi surowe dane. PostgreSQL obsługuje konta i sesje. BigQuery służy analizie zbiorczej.</p></details></article>
+<article class="card scale-card"><div class="row"><h2>Scenariusze skalowania</h2><small>Założenia z architektury v2</small></div>
+<div class="buttons" aria-label="Scenariusz skali"><button data-scale="start" aria-pressed="true">Start</button><button data-scale="kart" aria-pressed="false">Karting w Polsce</button><button data-scale="multi" aria-pressed="false">Wiele dyscyplin</button></div>
+<div class="scale-metrics" aria-live="polite"><div><small>Aktywni miesięcznie</small><strong id="active-users"></strong></div><div><small>Tory partnerskie</small><strong id="partner-tracks"></strong></div><div><small>Koszt / użytkownika</small><strong id="unit-cost"></strong></div></div>
+<p class="muted">Statyczny interfejs można dostarczać przez CDN. Docelowo kolejka Kafka oddziela przyjmowanie telemetrii od usług analizy, które można skalować oddzielnie. Trener korzysta z gotowych wyników analizy.</p></article>
+</section>
+<footer>Prototyp KartSense AI · Przykładowe sesje i symulowana analiza · Koncepcja według Architektury IT KartSense AI v2</footer>
+</main>
+<script type="module" src="./app.js"></script>
+</html>
